@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf0e8">
+  <title>RE:SET — Academic Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">↻</span><span>RE:<b>SET</b><small>STUDENT WELLNESS</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="main-nav">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-page="tracker"><span>＋</span> Daily Tracker</button>
+        <button class="nav-link" data-page="risk"><span>◉</span> Risk Monitor</button>
+        <button class="nav-link" data-page="planner"><span>✳</span> Recovery Planner</button>
+        <button class="nav-link" data-page="progress"><span>▥</span> Progress</button>
+        <button class="nav-link" data-page="wellness"><span>☼</span> Wellness Corner</button>
+      </nav>
+      <div class="side-bottom">
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="sidebar-note"><span>✦ A gentle reminder</span><p>You don't have to do everything today. One step at a time.</p></div>
+        <div class="profile-mini"><div class="avatar" id="avatarInitial">S</div><div><b id="sideName">Student</b><small>My wellness space</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">RE:SET <span>/</span> <b id="pageName">Dashboard</b></div>
+        <div class="top-actions"><span class="today-chip" id="headerDate"></span><button class="icon-button" id="quickAdd" title="Add today's entry">＋</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><p class="eyebrow">YOUR PERSONAL WELLNESS SPACE</p><h1 id="greeting">Welcome back, Student <span>✦</span></h1><p class="muted">Pause for a moment. Here's how your academic wellness is looking.</p></div><div class="welcome-art">☁️<span>✦</span></div></div>
+        <div class="notice sample-notice" id="sampleNotice"><span>ⓘ</span><div><b>Preview data is being shown</b><p>These example records help you explore RE:SET. Your own entries will replace the preview as you log them.</p></div><button class="text-button" id="dismissSample">Dismiss</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Avg. study time</span><span class="stat-icon lilac">◷</span></div><strong id="avgStudy">—</strong><small>hours per day · last 7 days</small><div class="mini-track"><i id="studyBar"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Avg. sleep</span><span class="stat-icon mint">☾</span></div><strong id="avgSleep">—</strong><small>hours per night · last 7 days</small><div class="mini-track"><i id="sleepBar"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Stress level</span><span class="stat-icon peach">♡</span></div><strong id="avgStress">—</strong><small>average scale of 1–10</small><div class="mini-track"><i id="stressBar"></i></div></article>
+          <article class="stat-card risk-stat"><div class="stat-top"><span>Wellness indicator</span><span class="stat-icon blue">✳</span></div><strong id="riskValue">—</strong><small id="riskSub">Based on recent entries</small><div class="risk-pill" id="riskPill">No data yet</div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>Your weekly rhythm</h2><p>Study and sleep patterns over the last 7 days</p></div><span class="subtle-tag">LAST 7 DAYS</span></div><div class="chart-wrap"><canvas id="dashboardChart"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Today's check-in</h2><p>A quick look at your latest entry</p></div><span class="soft-icon">♡</span></div><div id="todayCheckin" class="checkin-content"></div><button class="outline-button full" data-go="tracker">＋ Add daily entry</button></article>
+        </div>
+        <div class="content-grid lower-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>A little encouragement</h2><p>Something to carry with you today</p></div><span class="soft-icon">✦</span></div><blockquote id="dailyQuote">Progress is not about doing it all. It is about taking the next kind step.</blockquote><small class="muted">A reminder from RE:SET</small></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Your latest wellness logs</p></div><button class="text-button" data-go="progress">View history →</button></div><div id="recentEntries" class="recent-list"></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-tracker">
+        <div class="page-intro"><p class="eyebrow">DAILY REFLECTION</p><h1>How was your day?</h1><p class="muted">A few minutes of checking in can help you notice patterns over time.</p></div>
+        <div class="tracker-layout">
+          <form class="panel tracker-form" id="entryForm">
+            <div class="panel-heading"><div><h2 id="formTitle">Daily wellness log</h2><p>Your information stays in this browser.</p></div><span class="soft-icon">✎</span></div>
+            <input type="hidden" id="entryId">
+            <label>Date<input type="date" id="entryDate" required></label>
+            <div class="form-two"><label>Study hours<input type="number" id="studyHours" min="0" max="24" step="0.5" placeholder="e.g. 4.5" required></label><label>Sleep last night (hours)<input type="number" id="sleepHours" min="0" max="24" step="0.5" placeholder="e.g. 7" required></label></div>
+            <div class="field-block"><div class="label-row"><label for="stressLevel">Stress level</label><output id="stressOutput">5 · Moderate</output></div><input type="range" id="stressLevel" min="1" max="10" value="5"><div class="range-labels"><span>1 · Low</span><span>10 · Very high</span></div></div>
+            <fieldset><legend>How are you feeling today?</legend><div class="choice-grid emotions" id="emotionChoices">
+              <label class="choice"><input type="radio" name="emotion" value="Happy"><span>😊 Happy</span></label><label class="choice"><input type="radio" name="emotion" value="Motivated"><span>⚡ Motivated</span></label><label class="choice"><input type="radio" name="emotion" value="Calm"><span>🌿 Calm</span></label><label class="choice"><input type="radio" name="emotion" value="Tired"><span>😴 Tired</span></label><label class="choice"><input type="radio" name="emotion" value="Stressed"><span>😣 Stressed</span></label><label class="choice"><input type="radio" name="emotion" value="Overwhelmed"><span>🌧 Overwhelmed</span></label><label class="choice"><input type="radio" name="emotion" value="Anxious"><span>🫧 Anxious</span></label><label class="choice"><input type="radio" name="emotion" value="Unmotivated"><span>☁️ Unmotivated</span></label>
+            </div></fieldset>
+            <fieldset><legend>How would you describe your workload?</legend><div class="choice-grid workload"><label class="choice"><input type="radio" name="workload" value="Light"><span>Light</span></label><label class="choice"><input type="radio" name="workload" value="Moderate"><span>Moderate</span></label><label class="choice"><input type="radio" name="workload" value="Heavy"><span>Heavy</span></label><label class="choice"><input type="radio" name="workload" value="Very Heavy"><span>Very heavy</span></label></div></fieldset>
+            <label>Notes <span class="optional">(optional)</span><textarea id="entryNotes" rows="4" placeholder="What went well? What felt challenging?"></textarea></label>
+            <div class="form-actions"><button class="primary-button" type="submit" id="saveEntry">Save entry <span>→</span></button><button class="outline-button hidden" type="button" id="cancelEdit">Cancel edit</button></div>
+            <p class="form-feedback" id="formFeedback" role="status"></p>
+          </form>
+          <aside class="panel tracker-aside"><div class="panel-heading"><div><h2>Your check-ins</h2><p>Recent entries saved in this browser</p></div></div><div id="entryList" class="entry-list"></div><div class="privacy-note">🔒 <b>Your privacy matters</b><p>Entries are stored locally in this browser using LocalStorage. Avoid entering sensitive personal details.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-risk">
+        <div class="page-intro"><p class="eyebrow">NOTICE THE PATTERNS</p><h1>Wellness risk monitor</h1><p class="muted">A gentle, rule-based overview of your recent academic habits.</p></div>
+        <div class="notice info-notice"><span>ⓘ</span><div><b>Not a medical assessment</b><p>This indicator is for self-reflection only. It does not diagnose burnout or replace support from a qualified professional.</p></div></div>
+        <div class="risk-overview panel"><div class="risk-circle" id="riskCircle"><span id="riskScore">—</span><small>indicator</small></div><div class="risk-copy"><p class="eyebrow">YOUR CURRENT WELLNESS INDICATOR</p><h2 id="riskHeadline">Not enough information yet</h2><p id="riskDescription" class="muted">Log a few days to see patterns in your academic routine.</p><div class="risk-pill" id="riskPillLarge">Waiting for entries</div></div></div>
+        <div class="content-grid"><article class="panel"><div class="panel-heading"><div><h2>Patterns to be aware of</h2><p>Based on your latest 7 entries</p></div></div><div id="riskFactors" class="factor-list"></div></article><article class="panel"><div class="panel-heading"><div><h2>Supportive alerts</h2><p>Suggestions based on your check-ins</p></div></div><div id="alertsList" class="alerts-list"></div></article></div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-intro"><p class="eyebrow">SMALL STEPS, REAL PROGRESS</p><h1>Your recovery planner</h1><p class="muted">Flexible ideas based on your recent check-ins. Choose what feels manageable.</p></div>
+        <div class="planner-banner"><div><p class="eyebrow">A PLAN THAT MEETS YOU WHERE YOU ARE</p><h2 id="plannerTitle">Make room for a reset.</h2><p id="plannerIntro">Your plan can be adjusted as your needs change. Start with one small action.</p></div><div class="banner-plant">🌱</div></div>
+        <div class="planner-columns"><article class="panel"><div class="panel-heading"><div><h2>Suggested activities</h2><p>Recommendations from your recent patterns</p></div><span class="soft-icon">✳</span></div><div id="recommendations" class="recommendations"></div></article><article class="panel"><div class="panel-heading"><div><h2>Today's recovery goals</h2><p>Check off activities as you complete them</p></div><span class="progress-count" id="goalCount">0 / 0</span></div><div class="goal-progress"><i id="goalProgressBar"></i></div><div id="goalList" class="goal-list"></div><button class="outline-button full" id="resetGoals">Reset today's checklist</button></article></div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-intro"><p class="eyebrow">YOUR JOURNEY OVER TIME</p><h1>Progress & history</h1><p class="muted">Look for trends, not perfection. Every check-in adds context.</p></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><span>Entries recorded</span><strong id="totalEntries">0</strong><small>including saved check-ins</small></article><article class="stat-card"><span>Best sleep average</span><strong id="historySleep">—</strong><small>hours per night · shown period</small></article><article class="stat-card"><span>Average stress</span><strong id="historyStress">—</strong><small>scale of 1–10</small></article><article class="stat-card"><span>Most common mood</span><strong class="mood-stat" id="commonMood">—</strong><small>from your entries</small></article></div>
+        <div class="content-grid"><article class="panel"><div class="panel-heading"><div><h2>Study & sleep history</h2><p>Daily hours recorded</p></div></div><div class="chart-wrap"><canvas id="historyChart"></canvas></div></article><article class="panel"><div class="panel-heading"><div><h2>Stress trend</h2><p>Daily self-reported stress level</p></div></div><div class="chart-wrap"><canvas id="stressChart"></canvas></div></article></div>
+        <article class="panel history-table-panel"><div class="panel-heading"><div><h2>All entries</h2><p>Review, edit, or remove a record</p></div><button class="outline-button" data-go="tracker">＋ New entry</button></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Study</th><th>Sleep</th><th>Stress</th><th>Mood</th><th>Risk</th><th>Actions</th></tr></thead><tbody id="historyTable"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-wellness">
+        <div class="page-intro"><p class="eyebrow">TAKE A MOMENT FOR YOURSELF</p><h1>Wellness corner</h1><p class="muted">Short activities to help you pause between responsibilities.</p></div>
+        <div class="wellness-grid">
+          <article class="panel breathing-card"><div class="panel-heading"><div><h2>Guided breathing</h2><p>Follow the circle at a comfortable pace</p></div><span class="soft-icon">☁</span></div><div class="breath-stage"><div class="breath-orbit"><div class="breath-circle" id="breathCircle"><span id="breathText">Ready?</span></div></div></div><p class="breath-instruction" id="breathInstruction">Find a comfortable position. Begin whenever you're ready.</p><button class="primary-button full" id="breathStart">Start breathing exercise</button><small class="muted centered">About 1 minute · Stop anytime if uncomfortable</small></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Mindful minute</h2><p>A short grounding activity</p></div><span class="soft-icon">🌿</span></div><div class="mindful-box"><div class="mindful-number" id="mindfulNumber">01</div><h3 id="mindfulTitle">Notice your surroundings</h3><p id="mindfulText">Pause and gently notice the things around you without needing to change anything.</p></div><button class="outline-button full" id="mindfulNext">Next reflection →</button></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Study break timer</h2><p>Make space for a short pause</p></div><span class="soft-icon">◷</span></div><div class="timer-display" id="timerDisplay">05:00</div><div class="timer-controls"><button class="primary-button" id="timerStart">Start</button><button class="outline-button" id="timerReset">Reset</button></div><div class="timer-presets"><button data-minutes="5">5 min</button><button data-minutes="10">10 min</button><button data-minutes="15">15 min</button></div></article>
+          <article class="panel reminder-card"><div class="panel-heading"><div><h2>Today's reminder</h2><p>A kind thought for your day</p></div><span class="soft-icon">♡</span></div><blockquote id="wellnessQuote">Rest is part of the process, not a reward you have to earn.</blockquote><button class="text-button" id="newQuote">Another reminder ↻</button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><p class="eyebrow">MAKE RE:SET YOURS</p><h1>Settings</h1><p class="muted">Manage your profile and the data stored in this browser.</p></div>
+        <div class="settings-layout"><article class="panel"><div class="panel-heading"><div><h2>Personal preferences</h2><p>Customize your wellness space</p></div></div><form id="settingsForm"><label>Your name<input type="text" id="studentName" maxlength="35" placeholder="What should we call you?"></label><label>Daily study goal (hours)<input type="number" id="studyGoal" min="1" max="16" step="0.5"></label><label>Preferred theme<select id="themeSelect"><option value="sage">Sage & cream</option><option value="blue">Soft blue</option></select></label><button class="primary-button" type="submit">Save preferences →</button><p class="form-feedback" id="settingsFeedback"></p></form></article><article class="panel"><div class="panel-heading"><div><h2>Data & privacy</h2><p>Your records remain on this device/browser.</p></div><span class="soft-icon">🔒</span></div><div class="data-actions"><div><b>Export my entries</b><p>Download a JSON backup of your saved check-ins.</p></div><button class="outline-button" id="exportData">Export JSON</button></div><div class="data-actions"><div><b>Clear sample data</b><p>Remove the example records used for the first preview.</p></div><button class="outline-button" id="clearSample">Clear sample</button></div><div class="data-actions danger-row"><div><b>Delete all my data</b><p>Permanently clear entries, goals, and preferences from this browser.</p></div><button class="danger-button" id="deleteAll">Delete all</button></div><p class="privacy-note">RE:SET is a student wellness demonstration tool. It is not a medical service. If academic stress feels difficult to manage, consider speaking with a trusted adult, teacher, school counselor, or qualified professional.</p></article></div>
+      </section>
+
+      <footer class="footer"><span>RE:SET · Pause. Reflect. Recover. Restart.</span><span>Made for mindful student routines <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
